@@ -1,0 +1,2 @@
+GeometryDashAPI - A library for easy interaction with the data of the game GeometryDash. Created to simplify the writing of programs for the game.<br>
+Currently under development. And it can already work with game files, process memory and levels structure (Not fully).
