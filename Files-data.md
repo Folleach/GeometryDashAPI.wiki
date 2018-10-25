@@ -24,5 +24,28 @@ And also contains 2 methods, **Load** and **Save**.<br>
 data.Load();
 ```
 **Save** - Saves the data in the path specified in the GameDataFile variable or in the specified path in the parameter.<br>
+Returns the result of saving. (Boolean).<br>
+* true - Success.
+* false - Failed.
 ```cs
+//Saving data on the path by variable
+data.Save();
+//Saving data on the path by parametr
+data.Save(@"D:\GeometryDashFileData.dat");
+//Checks if the game is open and save or cancel.
+bool saved = data.Save(true);
+bool saved = data.Save(true, @"D:\GeometryDashFileData.dat");
+if (saved)
+    //Success
+else
+    //Failed
+```
+There are 2 more classes that are inherited from GameData.<br>
+**GameManager** and **LocalLevels**.<br>
+These classes contain properties from files in a convenient way.<br>
+For example, what was higher:
+```cs
+GameManager data = new GameManager();
+float VolumeBackground = data.MusicVolume;
+bool FullScreen = data.FullScreen;
 ```
