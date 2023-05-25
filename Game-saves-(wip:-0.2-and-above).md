@@ -39,7 +39,7 @@ var local = await LocalLevels.LoadFileAsync("/home/folleach/geometrydash/CCLocal
 var manager = await GameManager.LoadFileAsync("/home/folleach/geometrydash/CCGameManager.dat");
 ```
 
-## Editing
+# Editing
 
 ## GameManager
 
@@ -102,8 +102,7 @@ Of course, you can create a new level
 local.SaveLevel(new Level());
 ```
 
-## Save data
-
+# Save data
 There are similar methods for saving
 
 ```cs
@@ -113,7 +112,7 @@ await local.SaveAsync();
 await local.SaveAsync("/home/folleach/geometrydash/CCLocalLevels.dat");
 ```
 
-### Safe saving
+## Safe saving
 But before saving, **make sure that the game is not running** unless you specify a specific path.  
 Otherwise, when you close the game, it will overwrite your file. It always happens!
 
@@ -124,7 +123,7 @@ else
     Console.WriteLine("the game is not running");
 ```
 
-## Create a new instance of data
+# Create a new instance of data
 
 ```cs
 var local = await LocalLevels.LoadFileAsync();
