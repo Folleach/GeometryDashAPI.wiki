@@ -14,8 +14,10 @@ There are two implementations for each file
 1. `LocalLevels`
 2. `GameManager`
 
-## Load data
-To load data, you can use the static asynchronous `LoadFileAsync` method  
+# Load data
+To load data, you can use the static `LoadFileAsync` and `LoadFile` method  
+
+## Asynchronous
 This code will try to "guess" the path to the file  
 That is, trying to find files in the default path
 ```cs
@@ -23,35 +25,37 @@ var local = await LocalLevels.LoadFileAsync();
 var manager = await GameManager.LoadFileAsync();
 ```
 
-### Custom path
-You can specify a custom file name to load it
-```cs
-var local = await LocalLevels.LoadFileAsync("/home/folleach/geometrydash/CCLocalLevels.dat");
-var manager = await GameManager.LoadFileAsync("/home/folleach/geometrydash/CCGameManager.dat");
-```
-### Synchronous
+## Synchronous
 There are also synchronous method alternatives if you don't want to use await
 ```cs
 var local = LocalLevels.LoadFile();
 var manager = GameManager.LoadFile();
 ```
 
+## Custom path
+You can specify a custom file name to load it
+```cs
+var local = await LocalLevels.LoadFileAsync("/home/folleach/geometrydash/CCLocalLevels.dat");
+var manager = await GameManager.LoadFileAsync("/home/folleach/geometrydash/CCGameManager.dat");
+```
+
 ## Editing
 
-### GameManager
+## GameManager
 
-### LocalLevels
+## LocalLevels
 
-#### Find the level
+## Level metadata
 For example, there is such a list of levels  
 <img src="https://github.com/Folleach/GeometryDashAPI/assets/32067915/fe4926da-bf7b-446f-8886-87cead294b40)" alt="list of levels" width="400"/>
 
-Check if the level exists
+### Check if level exists
 ```cs
 if (local.LevelExists("my level"))
     Console.WriteLine("my level does exists!");
 ```
 
+### Get specific level
 To get a specific level of the list
 ```cs
 var levelMeta3 = local.GetLevel("my level"); // will return the 3rd level in a row
@@ -59,6 +63,7 @@ var levelMeta2 = local.GetLevel("my level", revision: 1); // will return the 2nd
 var levelMeta1 = local.GetLevel("hardest demon", revision: 0); // will return the 1st level in a row
 ```
 
+### Get all levels
 `LocalLevels` implements `IEnumerable<LevelCreatorModel>` so you can get the full list of levels like this
 ```cs
 foreach (var levelMeta in local)
@@ -72,8 +77,12 @@ my level. rev: 1
 my level. rev: 0
 ```
 
-`GetLevel` returns `LevelCreatorModel` it contains meta information about the level, such as name, description, whether the level is verified, and so on
+`GetLevel` returns `LevelCreatorModel` it contains meta information about the level, such as name, description, whether the level is verified, and so on.  
 It also stores information about the blocks themselves in the level in a compressed form (the `LevelString` field)
+
+## Level data
+
+### Load
 To load a level from metadata, you need to use `LoadLevel` method.  
 ```cs
 var level = levelMeta.LoadLevel();
@@ -81,11 +90,13 @@ var level = levelMeta.LoadLevel();
 This will create a new class `Level` from the `LevelString`.  
 Learn more about Level
 
+### Save
 To save the level back, use `SaveLevel(level)`
 ```cs
 local.SaveLevel(level);
 ```
 
+### Reset level
 Of course, you can create a new level
 ```cs
 local.SaveLevel(new Level());
@@ -102,6 +113,7 @@ await local.SaveAsync();
 await local.SaveAsync("/home/folleach/geometrydash/CCLocalLevels.dat");
 ```
 
+### Safe saving
 But before saving, **make sure that the game is not running** unless you specify a specific path.  
 Otherwise, when you close the game, it will overwrite your file. It always happens!
 
