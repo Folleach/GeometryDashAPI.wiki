@@ -54,8 +54,8 @@ var account = await client.GetAccountAsync(user.GetResultOrDefault().User.Accoun
 ### Get account comments
 
 ```cs
-var comments = await client.GetAccountCommentsAsync(accountId: 71, page: 0);
-foreach (var comment in comments.GetResultOrDefault().Comments)
+var response = await client.GetAccountCommentsAsync(accountId: 71, page: 0);
+foreach (var comment in response.GetResultOrDefault().Comments)
     Console.WriteLine($"{comment.Date}: {comment.Comment}");
 ```
 
