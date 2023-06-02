@@ -48,8 +48,45 @@ You can get the `accountId` from the [user search](#search-user)
 var user = await client.SearchUserAsync("user name");
 if (user.GeometryDashStatusCode != 0)
     Console.WriteLine("error when searching for a user");
-var account = client.GetAccountAsync(user.GetResultOrDefault().User.AccountId);
+var account = await client.GetAccountAsync(user.GetResultOrDefault().User.AccountId);
 ```
+
+### Get account comments
+
+```cs
+var comments = await client.GetAccountCommentsAsync(accountId: 71, page: 0);
+foreach (var comment in comments.GetResultOrDefault().Comments)
+    Console.WriteLine($"{comment.Date}: {comment.Comment}");
+```
+
+### Login
+
+```cs
+var response = await client.LoginAsync("user", "password");
+var login = response.GetResultOrDefault();
+```
+
+### Get your levels
+
+See [Login](#login) for get `login` field
+
+```cs
+var levelsPage = await client.GetMyLevelsAsync(new PasswordQuery(login.AccountId, "password"), login.UserId, 0);
+```
+
+### Download level
+
+```cs
+var levelResponse = await client.DownloadLevelAsync(id: 29441648);
+```
+
+So that you can edit the blocks and colors of the level, you need to create a `Level`
+
+```cs
+var level = new Level(levelResponse.GetResultOrDefault().Level.LevelString, compressed: true);
+```
+
+[Learn more](https://github.com/Folleach/GeometryDashAPI/wiki/Levels)
 
 # Network
 
