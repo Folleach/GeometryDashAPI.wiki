@@ -114,12 +114,12 @@ internal static class Program
         var cts = new CancellationTokenSource();
         Console.CancelKeyPress += (_, _) => cts.Cancel();
 
-        var client = new GameClient();
-        var page = 0;
         try
         {
-            LevelPageResponse content;
-            do
+            var client = new GameClient();
+            var page = 0;
+            LevelPageResponse content = null;
+            while (content == null || content.Page.HasPage(page))
             {
                 if (cts.Token.IsCancellationRequested)
                     break;
@@ -136,7 +136,7 @@ internal static class Program
                 foreach (var level in content.Levels)
                     Console.WriteLine($"{level.Name}: {level.Likes}");
                 page++;
-            } while (content.Page.HasPage(page));
+            }
         }
         catch (OperationCanceledException)
         {
