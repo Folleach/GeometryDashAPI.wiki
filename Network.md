@@ -112,7 +112,7 @@ internal static class Program
     internal static async Task Main(string[] args)
     {
         var cts = new CancellationTokenSource();
-        Console.CancelKeyPress += (_, _) => cts.Cancel();
+        Console.CancelKeyPress += (_, _) => cts.Cancel(); // for `Ctrl + C` in console
 
         try
         {
