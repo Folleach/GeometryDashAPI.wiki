@@ -72,6 +72,8 @@ var response = await client.SeachUserAsync("...");
 var content = response.GetResultOrDefault();
 ```
 
+### Pages
+
 For some answers there is information about the pages
 
 ```cs
@@ -92,26 +94,56 @@ There are fields exists
 Also has method `HasPage(int page)`  
 To check if there are further pages or not  
 
+### Console example
+
+Here is an example of a console application using a `GameClient`
+
 ```cs
+using GeometryDashAPI.Server;
+using System;
+using System.Threading;
+using System.Threading.Tasks;
+using GeometryDashAPI.Server.Responses;
 
-var client = new GameClient();
-var page = 0;
-LevelPageResponse content;
-do
+namespace Examples;
+
+internal static class Program
 {
-    await Task.Delay(TimeSpan.FromSeconds(3)); // to avoid DOS
-    var response = await client.GetFeaturedLevelsAsync(page);
-    if (response.GeometryDashStatusCode != 0)
+    internal static async Task Main(string[] args)
     {
-        Console.WriteLine($"error in page: {page}, status code: {response.GeometryDashStatusCode}");
-        break;
-    }
-    content = response.GetResultOrDefault();
-    foreach (var level in content.Levels)
-        Console.WriteLine($"{level.Name}: {level.Likes}");
-    page++;
-} while (content.Page.HasPage(page));
+        var cts = new CancellationTokenSource();
+        Console.CancelKeyPress += (_, _) => cts.Cancel();
 
+        var client = new GameClient();
+        var page = 0;
+        try
+        {
+            LevelPageResponse content;
+            do
+            {
+                if (cts.Token.IsCancellationRequested)
+                    break;
+                await Task.Delay(TimeSpan.FromSeconds(3), cts.Token); // to avoid DOS
+                var response = await client.GetFeaturedLevelsAsync(page);
+                if (response.GeometryDashStatusCode != 0)
+                {
+                    Console.WriteLine($"error in page: {page}, status code: {response.GeometryDashStatusCode}");
+                    break;
+                }
+
+                content = response.GetResultOrDefault();
+                Console.WriteLine($"{new string('=', 8)}page {page}{new string('=', 8)}");
+                foreach (var level in content.Levels)
+                    Console.WriteLine($"{level.Name}: {level.Likes}");
+                page++;
+            } while (content.Page.HasPage(page));
+        }
+        catch (OperationCanceledException)
+        {
+        }
+        Console.WriteLine(cts.IsCancellationRequested ? "cancelled" : "done");
+    }
+}
 ```
 
 ## Methods
