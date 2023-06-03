@@ -29,6 +29,91 @@ var server = new GameServer(
 );
 ```
 
+## Response
+
+Any method you call will return `ServerResponse<T>`.  
+`T` is response for your request;  
+`ServerResponse` is a container for any Geometry Dash responses  
+The fields are contained inside
+| Field | Type | Description |
+| ----- | ---- | ----------- |
+| HttpStatusCode | [HttpStatusCode](https://learn.microsoft.com/ru-ru/dotnet/api/system.net.httpstatuscode?view=net-6.0) | HTTP response code, 200 when everything is ok, 404 when something is not found... etc |
+| GeometryDashStatusCode | int | GeometryDash response code, 0 when everything is ok and not 0 when there are errors.<br />Errors can be unique to each method that mean something. The most frequent `-1` |
+
+There are also contains 2 methods
+| Method | Return type | Description |
+| ------ | ----------- | ----------- |
+| Get**Result**OrDefault | `T` of `ServerResponse<T>` | Return a deserialized response or `null`, if there are error appears |
+| Get**Raw**OrDefault | string | Return body from http response or `null`, if there are error appears |
+
+### Check response to error
+
+Thus, your code can check the response to an error in at least two ways
+```cs
+var client = new GameClient();
+var response = client.SearchUserAsync("user name");
+
+// first way: check an error code
+if (response.GeometryDashStatusCode != 0)
+    return $"There is an error. Code '{response.GeometryDashStatusCode}'");
+
+// second way: check a response content
+var content = response.GetResultOrDefault();
+if (content == null)
+    return "There is no content in response";
+```
+
+### Get content from response
+
+If everything is fine, you can get a response using [`GetResultOrDefault`](#response)
+
+```cs
+var response = await client.SeachUserAsync("...");
+var content = response.GetResultOrDefault();
+```
+
+For some answers there is information about the pages
+
+```cs
+var page = content.Page;
+```
+
+There are fields exists
+
+| Field | Type | Description |
+| ----- | ---- | ----------- |
+| RangeIn | int | The left border in the list (known as `skip`) |
+| RangeOut | int | The right border in the list |
+| CountOnPage | int | Number of received list items (known as `take`) |
+| TotalCount | int | Total elements in the list |
+
+![pages](https://github.com/Folleach/GeometryDashAPI/assets/32067915/a46ab3d0-2cc5-4569-98ab-446f6ec056c9)
+
+Also has method `HasPage(int page)`  
+To check if there are further pages or not  
+
+```cs
+
+var client = new GameClient();
+var page = 0;
+LevelPageResponse content;
+do
+{
+    await Task.Delay(TimeSpan.FromSeconds(3)); // to avoid DOS
+    var response = await client.GetFeaturedLevelsAsync(page);
+    if (response.GeometryDashStatusCode != 0)
+    {
+        Console.WriteLine($"error in page: {page}, status code: {response.GeometryDashStatusCode}");
+        break;
+    }
+    content = response.GetResultOrDefault();
+    foreach (var level in content.Levels)
+        Console.WriteLine($"{level.Name}: {level.Likes}");
+    page++;
+} while (content.Page.HasPage(page));
+
+```
+
 ## Methods
 
 ### Search user
