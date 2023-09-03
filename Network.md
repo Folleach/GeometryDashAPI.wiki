@@ -212,8 +212,8 @@ var senderAccountId = 71;
 var receiverAccountId = 100;
 var message = new Message()
 {
-    Subject = "hello",
-    Body = "how are you?2"
+    Subject = "Hello",
+    Body = "How are you? ^_^"
 };
 
 var result = await client.SendMessageAsync(
