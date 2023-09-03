@@ -205,6 +205,39 @@ var level = new Level(levelResponse.GetResultOrDefault().Level.LevelString, comp
 
 [Learn more](https://github.com/Folleach/GeometryDashAPI/wiki/Levels)
 
+### Send message
+
+```cs
+var senderAccountId = 71;
+var receiverAccountId = 100;
+var message = new Message()
+{
+    Subject = "hello",
+    Body = "how are you?2"
+};
+
+var result = await client.SendMessageAsync(
+    new PasswordQuery(senderAccountId, "sender-password"),
+    receiverAccountId,
+    message
+);
+
+```
+
+### Get messages
+
+```cs
+var messages = await client.GetMessagesAsync(new PasswordQuery(accountId: 71, "password"), page: 0);
+```
+
+### Read message content
+
+```cs
+var content = await client.ReadMessageAsync(new PasswordQuery(accountId: 71, "password"), messageId: 123);
+```
+
+You can get the `messageId` from `GetMessageAsync` method
+
 # Network
 
 The [`Network`](https://github.com/Folleach/GeometryDashAPI/blob/master/GeometryDashAPI/Server/Network.cs) class represents interaction over the http protocol
