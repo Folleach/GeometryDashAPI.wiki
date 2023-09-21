@@ -131,3 +131,7 @@ foreach (var alpha in level.Blocks.Where(x => x.Id == 1887))
 
 Id = 1887 is  
 ![image](https://github.com/Folleach/GeometryDashAPI/assets/32067915/1a21f94b-436c-4bc3-8628-074585b0fe54)
+
+I've made a level with all ids in 2.1, you can see this level on the server with id = `49395494`  
+![image](https://github.com/Folleach/GeometryDashAPI/assets/32067915/547388d3-8fe9-4229-8e17-65fca6ee8601)
+
