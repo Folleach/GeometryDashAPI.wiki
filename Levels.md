@@ -33,3 +33,65 @@ var level = new Level(levelString, compressed: true);
 ```cs
 var level = new Level();
 ```
+
+# Interacts
+
+## Methods
+
+### Add color
+```cs
+level.AddColor(new Color(10)
+{
+    Rgb = RgbColor.FromHex("#ffa500") // orange
+});
+```
+
+### Add blocks
+```cs
+level.AddBlock(new BaseBlock(id: 1)
+{
+    PositionX = 120,
+    PositionY = 120,
+    Groups = new[] { 1, 2 },
+    DontFade = true
+    // and more
+});
+```
+
+Note that `BaseBlock` does not contain all possible properties!  
+For example, if you create a `MoveTrigger` instead of `BaseBlock`, you can specify `TargetGroupId` and `MoveTime` additionally
+
+```cs
+level.AddBlock(new MoveTrigger()
+{
+    PositionX = 120,
+    PositionY = 120,
+    Groups = new[] { 1, 2 },
+    DontFade = true,
+    TargetGroupId = 51,
+    MoveTime = 0.5f
+});
+```
+
+The concept of blocks is such that there is an `IBlock`, this is an interface that contains all the basic properties, and then new properties are added by inheritance.  
+For `MoveTrigger` it's looks this: `MoveTrigger` -> `Trigger` -> `Block` -> `IBlock`
+
+```
+IBlock
+└Block
+  ├ Trigger
+  │  ├ MoveTrigger
+  │  ├ AlphaTrigger
+  │  ├ AnimateTrigger
+  │  ├ PickupTrigger
+  │  └ and more, see all triggers in "GeometryDashAPI/Levels/GameObjects/Triggers"
+  ├ BaseBlock
+  │  └ there is any blocks that contain BaseColor
+  ├ DetailBlock
+  │  └ there is any blocks that contain DetailColor
+  ├ ColorBlock (both of BaseBlock and DetailBlock)
+  ├ StartPos
+  ├ JumpSphere
+  ├ Coin
+  └ and more special blocks. You can find it in "GeometryDashAPI/Levels/GameObjects/Specific"
+```
