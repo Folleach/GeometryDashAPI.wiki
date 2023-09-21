@@ -111,14 +111,14 @@ For example: find all alpha triggers
 foreach (var block in level.Blocks)
 {
     if (block is AlphaTrigger alpha)
-        Console.WriteLine($"alpha trigger at ({alpha.PositionX}, {alpha.PositionY}) with group {alpha.TargetGroupID}");
+        Console.WriteLine($"alpha at ({alpha.PositionX}, {alpha.PositionY}) with group {alpha.TargetGroupID}");
 }
 ```
 
 Or using linq for simplify
 ```cs
 foreach (var alpha in level.Blocks.Cast<AlphaTrigger>())
-    Console.WriteLine($"alpha trigger at ({alpha.PositionX}, {alpha.PositionY}) with group {alpha.TargetGroupID}");
+    Console.WriteLine($"alpha at ({alpha.PositionX}, {alpha.PositionY}) with group {alpha.TargetGroupID}");
 ```
 
 **Note**  
