@@ -36,7 +36,7 @@ var level = new Level();
 
 # Interacts
 
-## Methods
+## Colors
 
 ### Add color
 ```cs
@@ -44,6 +44,33 @@ level.AddColor(new Color(10)
 {
     Rgb = RgbColor.FromHex("#ffa500") // orange
 });
+```
+
+## Blocks
+
+### Concept
+
+The concept of blocks is such that there is an `IBlock`, this is an interface that contains all the basic properties, and then new properties are added by inheritance.  
+For `MoveTrigger` it's looks this: `MoveTrigger` -> `Trigger` -> `Block` -> `IBlock`
+
+```
+IBlock
+└Block
+  ├ Trigger
+  │  ├ MoveTrigger
+  │  ├ AlphaTrigger
+  │  ├ AnimateTrigger
+  │  ├ PickupTrigger
+  │  └ and more, see all triggers in "GeometryDashAPI/Levels/GameObjects/Triggers"
+  ├ BaseBlock
+  │  └ there is any blocks that contain BaseColor
+  ├ DetailBlock
+  │  └ there is any blocks that contain DetailColor
+  ├ ColorBlock (both of BaseBlock and DetailBlock)
+  ├ StartPos
+  ├ JumpSphere
+  ├ Coin
+  └ and more special blocks. You can find it in "GeometryDashAPI/Levels/GameObjects/Specific"
 ```
 
 ### Add blocks
@@ -73,25 +100,34 @@ level.AddBlock(new MoveTrigger()
 });
 ```
 
-The concept of blocks is such that there is an `IBlock`, this is an interface that contains all the basic properties, and then new properties are added by inheritance.  
-For `MoveTrigger` it's looks this: `MoveTrigger` -> `Trigger` -> `Block` -> `IBlock`
+### Array of all blocks
 
+`level.Blocks` is an array (`List<IBlock>`) with all blocks.
+
+By default, `IBlock` is inside. This means that the most basic properties will be available to you.  
+But you can use casts to find more properties.  
+For example: find all alpha triggers
+```cs
+foreach (var block in level.Blocks)
+{
+    if (block is AlphaTrigger alpha)
+        Console.WriteLine($"alpha trigger at ({alpha.PositionX}, {alpha.PositionY}) with group {alpha.TargetGroupID}");
+}
 ```
-IBlock
-└Block
-  ├ Trigger
-  │  ├ MoveTrigger
-  │  ├ AlphaTrigger
-  │  ├ AnimateTrigger
-  │  ├ PickupTrigger
-  │  └ and more, see all triggers in "GeometryDashAPI/Levels/GameObjects/Triggers"
-  ├ BaseBlock
-  │  └ there is any blocks that contain BaseColor
-  ├ DetailBlock
-  │  └ there is any blocks that contain DetailColor
-  ├ ColorBlock (both of BaseBlock and DetailBlock)
-  ├ StartPos
-  ├ JumpSphere
-  ├ Coin
-  └ and more special blocks. You can find it in "GeometryDashAPI/Levels/GameObjects/Specific"
+
+Or using linq for simplify
+```cs
+foreach (var alpha in level.Blocks.Cast<AlphaTrigger>())
+    Console.WriteLine($"alpha trigger at ({alpha.PositionX}, {alpha.PositionY}) with group {alpha.TargetGroupID}");
 ```
+
+**Note**  
+Not all game blocks contain their own classes.  
+So, sometimes you will have to use the block id to find what you need  
+```cs
+foreach (var alpha in level.Blocks.Where(x => x.Id == 1887))
+    Console.WriteLine($"soft sphere at ({alpha.PositionX}, {alpha.PositionY})");
+```
+
+Id = 1887 is  
+![image](https://github.com/Folleach/GeometryDashAPI/assets/32067915/1a21f94b-436c-4bc3-8628-074585b0fe54)
