@@ -55,22 +55,22 @@ For `MoveTrigger` it's looks this: `MoveTrigger` -> `Trigger` -> `Block` -> `IBl
 
 ```
 IBlock
-└Block
-  ├ Trigger
-  │  ├ MoveTrigger
-  │  ├ AlphaTrigger
-  │  ├ AnimateTrigger
-  │  ├ PickupTrigger
-  │  └ and more, see all triggers in "GeometryDashAPI/Levels/GameObjects/Triggers"
-  ├ BaseBlock
-  │  └ there is any blocks that contain BaseColor
-  ├ DetailBlock
-  │  └ there is any blocks that contain DetailColor
-  ├ ColorBlock (both of BaseBlock and DetailBlock)
-  ├ StartPos
-  ├ JumpSphere
-  ├ Coin
-  └ and more special blocks. You can find it in "GeometryDashAPI/Levels/GameObjects/Specific"
+└ Block
+   ├ Trigger
+   │  ├ MoveTrigger
+   │  ├ AlphaTrigger
+   │  ├ AnimateTrigger
+   │  ├ PickupTrigger
+   │  └ and more, see all triggers in "GeometryDashAPI/Levels/GameObjects/Triggers"
+   ├ BaseBlock
+   │  └ there is any blocks that contain BaseColor
+   ├ DetailBlock
+   │  └ there is any blocks that contain DetailColor
+   ├ ColorBlock (both of BaseBlock and DetailBlock)
+   ├ StartPos
+   ├ JumpSphere
+   ├ Coin
+   └ and more special blocks. You can find it in "GeometryDashAPI/Levels/GameObjects/Specific"
 ```
 
 ### Add blocks
