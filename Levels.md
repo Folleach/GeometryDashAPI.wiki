@@ -135,3 +135,23 @@ Id = 1887 is
 I've made a level with all ids in 2.1, you can see this level on the server with id = `49395494`  
 ![image](https://github.com/Folleach/GeometryDashAPI/assets/32067915/547388d3-8fe9-4229-8e17-65fca6ee8601)
 
+# Saving a `Level` instance
+
+## To current level in editor
+
+```cs
+local.GetLevel("MyLevel", revision: 0).SaveLevel(level);
+await local.SaveAsync();
+```
+
+## To new level in editor
+
+```cs
+var levelInfo = LevelCreatorModel.CreateNew(name: "MyLevel", authorName: "Folleach");
+levelInfo.SaveLevel(level);
+
+local.AddLevel(levelInfo);
+await local.SaveAsync();
+```
+
+
